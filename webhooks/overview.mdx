@@ -74,6 +74,8 @@ Every webhook is a `POST` request with a JSON body. The body always has the same
 
 Objects in `data` match the API objects: a subscriber is the same as in [Get subscriber](/api-reference/subscribers/get), an order is the same as in [Get order](/api-reference/orders/get). Event fields, such as `tag_id` and `tag_name`, sit next to the subscriber fields.
 
+To match an order with a record in your own system, give the buyer a [source link](/api-reference/offers/source-links/create) of the offer with your identifier as `code`. The order then comes with `source_link`: `code` is your identifier, `id` is the link ID, `is_main: true` means the buyer came through the main link of the offer, `null` means the order was not placed through an offer link. The same object is in [Get order](/api-reference/orders/get), and [List orders](/api-reference/orders/list) filters by `source_link_id`.
+
 ### Headers
 
 | Header | Description |

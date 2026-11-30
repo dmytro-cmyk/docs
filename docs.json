@@ -351,6 +351,15 @@
                       "api-reference/offers/links/update",
                       "api-reference/offers/links/delete"
                     ]
+                  },
+                  {
+                    "group": "Source links",
+                    "pages": [
+                      "api-reference/offers/source-links/list",
+                      "api-reference/offers/source-links/create",
+                      "api-reference/offers/source-links/update",
+                      "api-reference/offers/source-links/delete"
+                    ]
                   }
                 ]
               },
@@ -465,6 +474,7 @@
                   "api-reference/subscriptions/list",
                   "api-reference/subscriptions/get",
                   "api-reference/subscriptions/cancel",
+                  "api-reference/subscriptions/change-renewal-date",
                   {
                     "group": "Revenue recovery",
                     "pages": [
@@ -1124,6 +1134,15 @@
                       "uk/api-reference/offers/links/update",
                       "uk/api-reference/offers/links/delete"
                     ]
+                  },
+                  {
+                    "group": "Посилання-джерела",
+                    "pages": [
+                      "uk/api-reference/offers/source-links/list",
+                      "uk/api-reference/offers/source-links/create",
+                      "uk/api-reference/offers/source-links/update",
+                      "uk/api-reference/offers/source-links/delete"
+                    ]
                   }
                 ]
               },
@@ -1238,6 +1257,7 @@
                   "uk/api-reference/subscriptions/list",
                   "uk/api-reference/subscriptions/get",
                   "uk/api-reference/subscriptions/cancel",
+                  "uk/api-reference/subscriptions/change-renewal-date",
                   {
                     "group": "Відновлення доходу",
                     "pages": [
@@ -1897,6 +1917,15 @@
                       "ru/api-reference/offers/links/update",
                       "ru/api-reference/offers/links/delete"
                     ]
+                  },
+                  {
+                    "group": "Ссылки-источники",
+                    "pages": [
+                      "ru/api-reference/offers/source-links/list",
+                      "ru/api-reference/offers/source-links/create",
+                      "ru/api-reference/offers/source-links/update",
+                      "ru/api-reference/offers/source-links/delete"
+                    ]
                   }
                 ]
               },
@@ -2011,6 +2040,7 @@
                   "ru/api-reference/subscriptions/list",
                   "ru/api-reference/subscriptions/get",
                   "ru/api-reference/subscriptions/cancel",
+                  "ru/api-reference/subscriptions/change-renewal-date",
                   {
                     "group": "Восстановление дохода",
                     "pages": [
