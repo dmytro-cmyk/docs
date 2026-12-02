@@ -23651,6 +23651,137 @@
         }
       }
     },
+    "/api/v1/bot/{bot}/subscriptions/{subscription}/payments": {
+      "get": {
+        "operationId": "listSubscriptionPayments",
+        "summary": "List subscription payments",
+        "description": "Returns the payment history of a subscription, newest first, as in the subscription window of the Subscriptions section. A plain order is a row of its own with `order`. A failed scheduled charge with all its retries is one row with `failed_payment`, dated by the scheduled charge that failed. Failures from before revenue recovery stay plain orders. `meta.last_paid_at` is when the last paid order of the subscription was paid. Requires access to the Subscriptions section (manage orders).",
+        "tags": [
+          "Subscriptions"
+        ],
+        "parameters": [
+          {
+            "name": "bot",
+            "in": "path",
+            "required": true,
+            "description": "Bot ID",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "subscription",
+            "in": "path",
+            "required": true,
+            "description": "Subscription ID",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Rows per page",
+            "schema": {
+              "type": "integer",
+              "default": 30,
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated payment history of the subscription",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PaginatedResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/SubscriptionPayment"
+                          }
+                        },
+                        "meta": {
+                          "type": "object",
+                          "properties": {
+                            "last_paid_at": {
+                              "type": "string",
+                              "format": "date-time",
+                              "nullable": true,
+                              "description": "When the last paid order of the subscription was paid"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden — lacks access to this bot or to the Subscriptions section (manage orders)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Subscription not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/bot/{bot}/subscriptions/{subscription}/cancel": {
       "post": {
         "operationId": "cancelSubscription",
@@ -41604,6 +41735,73 @@
           },
           "subscriber": {
             "$ref": "#/components/schemas/Subscriber"
+          }
+        }
+      },
+      "SubscriptionPayment": {
+        "type": "object",
+        "description": "A row of the payment history of a subscription: a plain order, or a failed scheduled charge with all its retries",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Row key: `order-<id>` for a plain order, `failed-<id>` for a failed payment"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Status change of the order (its creation without one), or the scheduled charge that failed"
+          },
+          "order_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The order the row opens: the order itself; for a failed payment the order that recovered it, else the latest order of its retries (null when none is left)"
+          },
+          "order": {
+            "description": "The order of a plain row, null for a failed payment",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Order"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "failed_payment": {
+            "type": "object",
+            "nullable": true,
+            "description": "A failed scheduled charge with its retries, null for a plain order",
+            "properties": {
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "in_progress",
+                  "recovered",
+                  "lost"
+                ],
+                "description": "`in_progress`: retries are still planned. `recovered`: a retry or a new payment paid it. `lost`: retries ended without payment."
+              },
+              "price": {
+                "type": "number",
+                "description": "Amount of the scheduled charge in major currency units"
+              },
+              "currency": {
+                "type": "string",
+                "description": "Currency code (e.g. USD, EUR)"
+              },
+              "recovered_attempt_number": {
+                "type": "integer",
+                "nullable": true,
+                "description": "Which retry recovered the payment"
+              },
+              "recovered_at": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "description": "When the payment was recovered or lost"
+              }
+            }
           }
         }
       },

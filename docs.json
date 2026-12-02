@@ -473,6 +473,7 @@
                 "pages": [
                   "api-reference/subscriptions/list",
                   "api-reference/subscriptions/get",
+                  "api-reference/subscriptions/payments",
                   "api-reference/subscriptions/cancel",
                   "api-reference/subscriptions/change-renewal-date",
                   {
@@ -1256,6 +1257,7 @@
                 "pages": [
                   "uk/api-reference/subscriptions/list",
                   "uk/api-reference/subscriptions/get",
+                  "uk/api-reference/subscriptions/payments",
                   "uk/api-reference/subscriptions/cancel",
                   "uk/api-reference/subscriptions/change-renewal-date",
                   {
@@ -2039,6 +2041,7 @@
                 "pages": [
                   "ru/api-reference/subscriptions/list",
                   "ru/api-reference/subscriptions/get",
+                  "ru/api-reference/subscriptions/payments",
                   "ru/api-reference/subscriptions/cancel",
                   "ru/api-reference/subscriptions/change-renewal-date",
                   {
