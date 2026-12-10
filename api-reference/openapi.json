@@ -12282,7 +12282,7 @@
       "post": {
         "operationId": "duplicateLesson",
         "summary": "Duplicate lesson",
-        "description": "Creates a copy of the lesson.",
+        "description": "Creates a copy of the lesson in the same module, right after the original. The lessons after the original move down by one.",
         "tags": [
           "Products"
         ],
