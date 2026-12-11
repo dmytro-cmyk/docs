@@ -650,7 +650,10 @@
               {
                 "group": "Tags",
                 "pages": [
-                  "api-reference/tags/list"
+                  "api-reference/tags/list",
+                  "api-reference/tags/create",
+                  "api-reference/tags/update",
+                  "api-reference/tags/delete"
                 ]
               },
               {
@@ -1434,7 +1437,10 @@
               {
                 "group": "Теги",
                 "pages": [
-                  "uk/api-reference/tags/list"
+                  "uk/api-reference/tags/list",
+                  "uk/api-reference/tags/create",
+                  "uk/api-reference/tags/update",
+                  "uk/api-reference/tags/delete"
                 ]
               },
               {
@@ -2218,7 +2224,10 @@
               {
                 "group": "Теги",
                 "pages": [
-                  "ru/api-reference/tags/list"
+                  "ru/api-reference/tags/list",
+                  "ru/api-reference/tags/create",
+                  "ru/api-reference/tags/update",
+                  "ru/api-reference/tags/delete"
                 ]
               },
               {
