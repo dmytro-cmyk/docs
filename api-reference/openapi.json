@@ -3971,7 +3971,7 @@
       "post": {
         "operationId": "generateOfferLink",
         "summary": "Generate offer link",
-        "description": "Generates a payment link for an offer. If the offer is not found in this bot, the response is 200 with status \"error\" and message \"Offer not found\".",
+        "description": "Generates a payment link for an offer. If the offer is not found in this bot, the response is 200 with status \"error\" and message \"Offer not found\". An order created by the link returns its code, the value of `start=` in `link`, as `access_link.code`, in the API and in the `order.*` webhooks.",
         "tags": [
           "Links"
         ],
@@ -4015,7 +4015,7 @@
                   "create_order": {
                     "type": "boolean",
                     "default": true,
-                    "description": "Whether to create an order when the link is used"
+                    "description": "Whether to create an order when the link is used. The order is created as paid and carries the link in `access_link`"
                   }
                 }
               }
@@ -21555,7 +21555,7 @@
                     "type": "string",
                     "nullable": true,
                     "maxLength": 255,
-                    "description": "Link name. Defaults to \"Link #N\" on create"
+                    "description": "Link name. Defaults to \"Link #N\" on create. Put your own identifier here, for example the order number of your site: orders created by the link return it as `access_link.name`, in the API and in the `order.*` webhooks"
                   },
                   "usage_limit": {
                     "type": "integer",
@@ -21572,7 +21572,7 @@
                   },
                   "create_order": {
                     "type": "boolean",
-                    "description": "Whether to create an order when the link is used"
+                    "description": "Whether to create an order when the link is used. The order is created as paid and carries the link in `access_link`"
                   }
                 }
               }
@@ -21689,7 +21689,7 @@
                     "type": "string",
                     "nullable": true,
                     "maxLength": 255,
-                    "description": "Link name. Defaults to \"Link #N\" on create"
+                    "description": "Link name. Defaults to \"Link #N\" on create. Put your own identifier here, for example the order number of your site: orders created by the link return it as `access_link.name`, in the API and in the `order.*` webhooks"
                   },
                   "usage_limit": {
                     "type": "integer",
@@ -21706,7 +21706,7 @@
                   },
                   "create_order": {
                     "type": "boolean",
-                    "description": "Whether to create an order when the link is used"
+                    "description": "Whether to create an order when the link is used. The order is created as paid and carries the link in `access_link`"
                   }
                 }
               }
@@ -34854,7 +34854,7 @@
     "order.created": {
       "post": {
         "summary": "Order created",
-        "description": "Sent when a subscriber places an order for an offer.",
+        "description": "Sent when a subscriber places an order for an offer, and when a subscriber opens an offer link with `create_order: true`: that order comes as paid and carries the link in `access_link`.",
         "tags": [
           "Webhook events"
         ],
@@ -38783,6 +38783,25 @@
                 "description": "Distinguishes ads within a campaign"
               }
             }
+          },
+          "access_link": {
+            "type": "object",
+            "nullable": true,
+            "description": "The offer link (Access link in the dashboard) that created the order: an offer link with `create_order: true`, opened by the subscriber. Together with `subscriber` it tells which subscriber used which link. null for every other order, and after the link is deleted",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "Offer link ID, see List offer links"
+              },
+              "code": {
+                "type": "string",
+                "description": "Link code: the value of `start=` in `link` and the last segment of `landing_link`"
+              },
+              "name": {
+                "type": "string",
+                "description": "Current link name: the `name` you set, or \"Link #N\" when none was set"
+              }
+            }
           }
         }
       },
@@ -41014,7 +41033,7 @@
           },
           "create_order": {
             "type": "boolean",
-            "description": "Whether an order is created when the link is used"
+            "description": "Whether an order is created when the link is used. The order is created as paid and carries the link in `access_link`"
           },
           "is_active": {
             "type": "boolean",

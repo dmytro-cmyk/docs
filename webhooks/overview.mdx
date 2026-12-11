@@ -76,6 +76,8 @@ Objects in `data` match the API objects: a subscriber is the same as in [Get sub
 
 To match an order with a record in your own system, give the buyer a [source link](/api-reference/offers/source-links/create) of the offer with your identifier as `code`. The order then comes with `source_link`: `code` is your identifier, `id` is the link ID, `is_main: true` means the buyer came through the main link of the offer, `null` means the order was not placed through an offer link. The same object is in [Get order](/api-reference/orders/get), and [List orders](/api-reference/orders/list) filters by `source_link_id`.
 
+When you sell outside Zenedu and give access with an [offer link](/api-reference/offers/links/create), create the link with `create_order: true` and your identifier as `name`, for example the order number of your site. The order that the link creates comes with `access_link`: `name` is your identifier, `id` is the link ID, `code` is the value of `start=` in the link. `subscriber` of the same order is the subscriber who opened the link. For every other order `access_link` is `null`.
+
 ### Headers
 
 | Header | Description |
