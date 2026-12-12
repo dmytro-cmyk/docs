@@ -87,6 +87,12 @@
                 ]
               },
               {
+                "group": "Filters",
+                "pages": [
+                  "api-reference/filters/list"
+                ]
+              },
+              {
                 "group": "Subscribers",
                 "pages": [
                   "api-reference/subscribers/list",
@@ -874,6 +880,12 @@
                 ]
               },
               {
+                "group": "Фільтри",
+                "pages": [
+                  "uk/api-reference/filters/list"
+                ]
+              },
+              {
                 "group": "Підписники",
                 "pages": [
                   "uk/api-reference/subscribers/list",
@@ -1658,6 +1670,12 @@
                   "ru/api-reference/bot-settings/delete-email-logo",
                   "ru/api-reference/bot-settings/disconnect-google-sheets",
                   "ru/api-reference/bot-settings/remove-google-sheets-spreadsheet"
+                ]
+              },
+              {
+                "group": "Фильтры",
+                "pages": [
+                  "ru/api-reference/filters/list"
                 ]
               },
               {

@@ -139,6 +139,10 @@
     {
       "name": "Telegram files",
       "description": "Telegram file attachments for steps and broadcasts"
+    },
+    {
+      "name": "Filters",
+      "description": "Filters of the list endpoints"
     }
   ],
   "paths": {
@@ -2021,6 +2025,94 @@
         }
       }
     },
+    "/api/v1/bot/{bot}/filters": {
+      "get": {
+        "operationId": "listFilters",
+        "summary": "List filters",
+        "description": "Returns the filters a list accepts in its `filters` parameter, with the values available in this bot.",
+        "tags": [
+          "Filters"
+        ],
+        "parameters": [
+          {
+            "name": "bot",
+            "in": "path",
+            "required": true,
+            "description": "Bot ID",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "list",
+            "in": "query",
+            "required": true,
+            "description": "Which list the filters are for",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "orders",
+                "subscriptions",
+                "subscribers",
+                "tasks",
+                "affiliate_partners",
+                "affiliate_payments"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filters of the list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ListFilter"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden — lacks access to this bot or to this section",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/bot/{bot}/subscribers": {
       "get": {
         "operationId": "listSubscribers",
@@ -2048,6 +2140,16 @@
               "type": "integer",
               "default": 30
             }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "description": "Extra conditions as a URL-encoded JSON array of `{name, params}`, combined with AND and with the other parameters. Get names, params and values from `GET /api/v1/bot/{bot}/filters?list=subscribers`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "[{\"name\":\"tag\",\"params\":{\"condition\":\"is_not\",\"tag\":[12,15]}}]"
           }
         ],
         "responses": {
@@ -2088,6 +2190,16 @@
           },
           "403": {
             "description": "Forbidden — lacks access to this bot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
             "content": {
               "application/json": {
                 "schema": {
@@ -3261,6 +3373,16 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "description": "Extra conditions as a URL-encoded JSON array of `{name, params}`, combined with AND and with the other parameters. Get names, params and values from `GET /api/v1/bot/{bot}/filters?list=orders`. A `status_order` condition replaces the default `status=paid`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "[{\"name\":\"status_order\",\"params\":{\"condition\":\"is\",\"status\":[\"paid\",\"refunded\"]}},{\"name\":\"amount\",\"params\":{\"amount\":{\"from\":100}}}]"
           }
         ],
         "responses": {
@@ -3301,6 +3423,16 @@
           },
           "403": {
             "description": "Forbidden — lacks access to this bot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
             "content": {
               "application/json": {
                 "schema": {
@@ -23659,6 +23791,16 @@
               "default": 30,
               "maximum": 100
             }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "description": "Extra conditions as a URL-encoded JSON array of `{name, params}`, combined with AND and with the other parameters. Get names, params and values from `GET /api/v1/bot/{bot}/filters?list=subscriptions`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "[{\"name\":\"subscription_status\",\"params\":{\"condition\":\"is\",\"status\":[\"active\",\"pastdue\"]}}]"
           }
         ],
         "responses": {
@@ -24519,6 +24661,16 @@
               "type": "integer",
               "default": 30
             }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "description": "Extra conditions as a URL-encoded JSON array of `{name, params}`, combined with AND and with the other parameters. Get names, params and values from `GET /api/v1/bot/{bot}/filters?list=tasks`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "[{\"name\":\"task_status\",\"params\":{\"condition\":\"is\",\"status\":[\"pending\"]}}]"
           }
         ],
         "responses": {
@@ -24559,6 +24711,16 @@
           },
           "403": {
             "description": "Forbidden — lacks access to this bot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
             "content": {
               "application/json": {
                 "schema": {
@@ -27553,6 +27715,16 @@
               "type": "integer",
               "default": 30
             }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "description": "Extra conditions as a URL-encoded JSON array of `{name, params}`, combined with AND and with the other parameters. Get names, params and values from `GET /api/v1/bot/{bot}/filters?list=affiliate_partners`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "[{\"name\":\"affiliate_has_reward\",\"params\":{\"condition\":\"is\",\"value\":\"yes\"}}]"
           }
         ],
         "responses": {
@@ -27612,7 +27784,7 @@
             }
           },
           "422": {
-            "description": "Pro plan required (code pro_required, upgrade_url)",
+            "description": "Pro plan required (code pro_required, upgrade_url) or invalid `filters`",
             "content": {
               "application/json": {
                 "schema": {
@@ -27781,6 +27953,16 @@
               "type": "integer",
               "default": 30
             }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "description": "Extra conditions as a URL-encoded JSON array of `{name, params}`, combined with AND and with the other parameters. Get names, params and values from `GET /api/v1/bot/{bot}/filters?list=affiliate_payments`.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "[{\"name\":\"status_affiliate_payment\",\"params\":{\"condition\":\"is\",\"status\":[\"pending\",\"confirmed\"]}}]"
           }
         ],
         "responses": {
@@ -27840,7 +28022,7 @@
             }
           },
           "422": {
-            "description": "Pro plan required (code pro_required, upgrade_url)",
+            "description": "Pro plan required (code pro_required, upgrade_url) or invalid `filters`",
             "content": {
               "application/json": {
                 "schema": {
@@ -43548,6 +43730,64 @@
             "type": "string",
             "description": "When the message was saved",
             "format": "date-time"
+          }
+        }
+      },
+      "ListFilter": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Filter name for the `filters` parameter",
+            "example": "offers_relation"
+          },
+          "label": {
+            "type": "string",
+            "description": "Name shown in the dashboard"
+          },
+          "params": {
+            "type": "array",
+            "description": "All params are required in a condition",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "example": "offer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "select",
+                    "text",
+                    "number",
+                    "range",
+                    "time_ago",
+                    "double_select"
+                  ],
+                  "description": "`select`: a value from `options`. `text`, `number`: any value. `range`: `{\"from\": 100, \"to\": 500}` in whole units of the workspace currency; one bound is strict, both are inclusive. `time_ago`: `{\"type\": \"days\", \"number\": 7}`, units in `options`. `double_select`: the first param is a product or funnel ID from `options`, the second is the ID of its step or lesson."
+                },
+                "multiple": {
+                  "type": "boolean",
+                  "description": "The param also takes a list: any of the values matches"
+                },
+                "options": {
+                  "type": "array",
+                  "description": "Allowed values. `is_not` and `has_not` (except) are listed only for the filters that support them.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
