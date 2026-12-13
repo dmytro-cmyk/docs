@@ -15306,7 +15306,7 @@
       "get": {
         "operationId": "listFunnelLinks",
         "summary": "List funnel links",
-        "description": "Returns the funnel links, newest first. The list is not paginated.",
+        "description": "Returns the tracking links of the funnel, newest first. The list is not paginated.",
         "tags": [
           "Funnel links"
         ],
@@ -15384,7 +15384,7 @@
       "post": {
         "operationId": "createFunnelLink",
         "summary": "Create funnel link",
-        "description": "Creates a link for the funnel.",
+        "description": "Creates a tracking link for the funnel: a separate link for a traffic source, with UTM tags, a limit and an expiry date.",
         "tags": [
           "Funnel links"
         ],
@@ -15419,6 +15419,36 @@
                     "type": "string",
                     "maxLength": 255,
                     "description": "Link name"
+                  },
+                  "utm_source": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Traffic source, e.g. instagram. Lowercased, characters other than a-z, 0-9, - and _ are replaced with -. The tags are saved to the subscriber card when the link is opened",
+                    "maxLength": 200
+                  },
+                  "utm_medium": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Traffic type, e.g. stories, ads, email. Lowercased, characters other than a-z, 0-9, - and _ are replaced with -",
+                    "maxLength": 200
+                  },
+                  "utm_campaign": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Campaign name. Lowercased, characters other than a-z, 0-9, - and _ are replaced with -",
+                    "maxLength": 200
+                  },
+                  "utm_term": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Ad keywords. Lowercased, characters other than a-z, 0-9, - and _ are replaced with -",
+                    "maxLength": 200
+                  },
+                  "utm_content": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Distinguishes ads within a campaign. Lowercased, characters other than a-z, 0-9, - and _ are replaced with -",
+                    "maxLength": 200
                   },
                   "expire_date": {
                     "type": "string",
@@ -15576,7 +15606,7 @@
       "patch": {
         "operationId": "updateFunnelLink",
         "summary": "Update funnel link",
-        "description": "Updates a funnel link. The link fields are replaced as in create, so name is required.",
+        "description": "Updates a tracking link of the funnel. The link fields are replaced as in create, so name is required; UTM tags that are not sent keep their values.",
         "tags": [
           "Funnel links"
         ],
@@ -15620,6 +15650,36 @@
                     "type": "string",
                     "maxLength": 255,
                     "description": "Link name"
+                  },
+                  "utm_source": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Traffic source, e.g. instagram. Lowercased, characters other than a-z, 0-9, - and _ are replaced with -. The tags are saved to the subscriber card when the link is opened. Keeps its value when omitted, null clears it",
+                    "maxLength": 200
+                  },
+                  "utm_medium": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Traffic type, e.g. stories, ads, email. Lowercased, characters other than a-z, 0-9, - and _ are replaced with -. Keeps its value when omitted, null clears it",
+                    "maxLength": 200
+                  },
+                  "utm_campaign": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Campaign name. Lowercased, characters other than a-z, 0-9, - and _ are replaced with -. Keeps its value when omitted, null clears it",
+                    "maxLength": 200
+                  },
+                  "utm_term": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Ad keywords. Lowercased, characters other than a-z, 0-9, - and _ are replaced with -. Keeps its value when omitted, null clears it",
+                    "maxLength": 200
+                  },
+                  "utm_content": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Distinguishes ads within a campaign. Lowercased, characters other than a-z, 0-9, - and _ are replaced with -. Keeps its value when omitted, null clears it",
+                    "maxLength": 200
                   },
                   "expire_date": {
                     "type": "string",
@@ -40224,6 +40284,31 @@
           "name": {
             "type": "string"
           },
+          "utm_source": {
+            "type": "string",
+            "nullable": true,
+            "description": "Traffic source, e.g. instagram"
+          },
+          "utm_medium": {
+            "type": "string",
+            "nullable": true,
+            "description": "Traffic type, e.g. stories, ads, email"
+          },
+          "utm_campaign": {
+            "type": "string",
+            "nullable": true,
+            "description": "Campaign name"
+          },
+          "utm_term": {
+            "type": "string",
+            "nullable": true,
+            "description": "Ad keywords"
+          },
+          "utm_content": {
+            "type": "string",
+            "nullable": true,
+            "description": "Distinguishes ads within a campaign"
+          },
           "bot_slug": {
             "type": "string",
             "nullable": true,
@@ -40276,7 +40361,7 @@
           "subscribers_count": {
             "type": "integer",
             "nullable": true,
-            "description": "Number of subscribers who joined via the link"
+            "description": "Number of subscribers who joined the funnel via the link. A subscriber who has not shared the requested contacts is not counted"
           },
           "created_at": {
             "type": "string",
