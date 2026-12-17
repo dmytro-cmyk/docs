@@ -3,3 +3,16 @@ title: "Create source link"
 description: "Creates a separate payment link of the offer for one traffic source"
 openapi: "POST /api/v1/bot/{bot}/offers/{offer}/source-links"
 ---
+
+Paid offers only. For a free offer nothing is created and `422` is returned with the error under `offer_id`:
+
+```json
+{
+  "message": "Tagged links are available only for paid offers.",
+  "errors": {
+    "offer_id": ["Tagged links are available only for paid offers."]
+  }
+}
+```
+
+Every offer, including a free one, still gets its main link automatically.
