@@ -22214,7 +22214,7 @@
       "post": {
         "operationId": "createOfferSourceLink",
         "summary": "Create source link",
-        "description": "Creates a source link of the offer: a separate payment link for one traffic source. The code goes into `start=` of the bot link and becomes the address of the payment page, `…/l/<code>`; orders placed through the link carry it in `source_link`, in the API and in the `order.*` webhooks. UTM tags are saved to the subscriber when the bot is started through the link or the payment page is opened; UTM tags passed in the page address take precedence.",
+        "description": "Creates a source link of the offer: a separate payment link for one traffic source. The code goes into `start=` of the bot link and becomes the address of the payment page, `…/l/<code>`; orders placed through the link carry it in `source_link`, in the API and in the `order.*` webhooks. UTM tags are saved to the subscriber when the bot is started through the link or the payment page is opened; UTM tags passed in the page address take precedence. Only paid offers can have source links: for a free offer nothing is created and `422` is returned with the error under `offer_id`. Every offer, including a free one, still gets its main link automatically.",
         "tags": [
           "Offers"
         ],
@@ -22342,11 +22342,24 @@
             }
           },
           "422": {
-            "description": "Validation error",
+            "description": "Validation error, or the offer is free (error under `offer_id`)",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "free_offer": {
+                    "summary": "Free offer",
+                    "value": {
+                      "message": "Tagged links are available only for paid offers.",
+                      "errors": {
+                        "offer_id": [
+                          "Tagged links are available only for paid offers."
+                        ]
+                      }
+                    }
+                  }
                 }
               }
             }
