@@ -20974,7 +20974,7 @@
       "post": {
         "operationId": "duplicateOffer",
         "summary": "Duplicate offer",
-        "description": "Creates a copy of an offer.",
+        "description": "Creates a copy of an offer. The copy includes the offer settings, content, providers, images and survey, but not coupons. Related automations are copied by default, only if the token owner has the automations access permission; pass `copy_automations: false` to skip them.",
         "tags": [
           "Offers"
         ],
@@ -20998,6 +20998,24 @@
             }
           }
         ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "copy_automations": {
+                    "type": "boolean",
+                    "nullable": true,
+                    "default": true,
+                    "description": "Whether to copy the automations related to the offer. Defaults to `true`; `null` is treated as `true`. When `true` (or omitted), automations are copied only if the token owner has the automations access permission. When `false`, automations are not copied regardless of permissions. Accepts `true`, `false`, `1`, `0`, `\"1\"` and `\"0\"`; the strings `\"true\"` and `\"false\"` are rejected with 422."
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": "Offer duplicated",
